@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrato Sagaz Promocional</title>
+  <style>
+    :root {
+      --bg-page: #e5e7eb;
+      --surface: #ffffff;
+      --onyx: #1f2937;
+      --graphite: #1f2937;
+      --charcoal: #374151;
+      --slate: #4b5563;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #dde1e7 0%, #eceff3 100%);
+      color: var(--graphite);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 1020px;
+      margin: 28px auto 56px;
+      padding: 0 18px;
+    }
+
+    /* Painel de Controle Cinza & Grafite Suave */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #4b5563;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .panel-header {
+      background: #f3f4f6;
+      color: #111827;
+      border-bottom: 1px solid #d1d5db;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel-header h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #111827;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .panel-tag {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .panel-body {
+      padding: 24px 28px 28px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.85px;
+      color: #374151;
+      margin: 20px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-7  { grid-column: span 7; }
+    .col-6  { grid-column: span 6; }
+    .col-5  { grid-column: span 5; }
+    .col-4  { grid-column: span 4; }
+    .col-3  { grid-column: span 3; }
+    .col-2  { grid-column: span 2; }
+
+    @media (max-width: 760px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4, .col-3, .col-2 {
+        grid-column: span 12;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #111827;
+      background: #fcfcfd;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #4b5563;
+      box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.14);
+    }
+
+    .cep-status {
+      font-size: 11.5px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+
+    .cep-status.ok { color: #1f2937; font-weight: 700; }
+    .cep-status.err { color: #4b5563; font-weight: 700; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #374151;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1f2937;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* Folha A4 Limpa sem Bloco Preto */
+    .a4-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 15mm 17mm;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
+      color: #1f2937;
+    }
+
+    .doc-header {
+      background: #f9fafb;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .brand-block .brand-name span {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .brand-block .company-legal {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .doc-badge {
+      text-align: right;
+      font-size: 10.5px;
+      color: #374151;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 8px 12px;
+      border-radius: 5px;
+      white-space: nowrap;
+      line-height: 1.45;
+    }
+
+    .doc-title-bar {
+      background: #f3f4f6;
+      border-top: 1px solid #d1d5db;
+      border-bottom: 1px solid #d1d5db;
+      border-left: 3px solid #6b7280;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #1f2937;
+    }
+
+    /* Cláusulas limpas e discretas */
+    .clause {
+      margin-bottom: 14px;
+      font-size: 12.4px;
+      line-height: 1.56;
+      text-align: justify;
+      color: #27272a;
+    }
+
+    .clause-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f2937;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .clause p {
+      margin: 5px 0;
+    }
+
+    .subclause {
+      margin: 5px 0 5px 8px;
+    }
+
+    .subclause-nested {
+      margin: 4px 0 4px 14px;
+    }
+
+    .num {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .val {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .date-line {
+      margin-top: 16px;
+      font-size: 12.6px;
+      color: #1f2937;
+    }
+
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px 34px;
+      margin-top: 32px;
+      page-break-inside: avoid;
+    }
+
+    .sig-box {
+      text-align: center;
+      font-size: 11.5px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #6b7280;
+      padding-top: 5px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .sig-sub {
+      color: var(--slate);
+      font-size: 10.8px;
+      margin-top: 2px;
+    }
+
+    .signatures-witnesses {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px 34px;
+      margin-top: 24px;
+      page-break-inside: avoid;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .wrapper {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-sheet {
+        max-width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .doc-header {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: none !important;
+        border-bottom: 1px solid #d1d5db !important;
+        border-radius: 0 !important;
+        padding: 0 0 12px 0 !important;
+      }
+
+      .doc-badge {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      .doc-title-bar {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        border-radius: 0 !important;
+        padding: 6px 0 !important;
+      }
+
+      .sig-line {
+        border-top: 1px solid #9ca3af !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Painel de Preenchimento -->
+    <section class="control-panel no-print">
+      <div class="panel-header">
+        <div>
+          <h1>Sistema Sagaz Motors — Emissão Contratual</h1>
+          <p>Preencha os dados abaixo. O endereço é preenchido automaticamente ao informar o CEP.</p>
+        </div>
+        <div class="panel-tag">Sagaz Motors</div>
+      </div>
+
+      <div class="panel-body">
+        <form id="formContrato" onsubmit="event.preventDefault(); atualizarContrato();">
+          <div class="section-label">Identificação da Venda</div>
+          <div class="grid">
+            <div class="field col-8">
+              <label for="responsavelVenda">Responsável pela Venda</label>
+              <input type="text" id="responsavelVenda" placeholder="Nome completo do consultor / gerente" />
+            </div>
+            <div class="field col-4">
+              <label for="dataContrato">Data de Emissão</label>
+              <input type="text" id="dataContrato" value="02 de dezembro de 2026" />
+            </div>
+          </div>
+
+          <div class="section-label">Dados do Comprador</div>
+          <div class="grid">
+            <div class="field col-8">
+              <label for="compradorNome">Nome Completo / Razão Social</label>
+              <input type="text" id="compradorNome" placeholder="Ex.: João da Silva" />
+            </div>
+            <div class="field col-4">
+              <label for="compradorDoc">CPF / CNPJ</label>
+              <input type="text" id="compradorDoc" placeholder="000.000.000-00" />
+            </div>
+
+            <div class="field col-3">
+              <label for="compradorCep">CEP (Busca Automática)</label>
+              <input type="text" id="compradorCep" placeholder="00000-000" maxlength="9" />
+              <span class="cep-status" id="cepStatus">Digite os 8 dígitos do CEP</span>
+            </div>
+            <div class="field col-6">
+              <label for="compradorEndereco">Logradouro (Rua / Av.)</label>
+              <input type="text" id="compradorEndereco" placeholder="Preenchido pelo CEP" />
+            </div>
+            <div class="field col-3">
+              <label for="compradorNumero">Número</label>
+              <input type="text" id="compradorNumero" placeholder="Nº" />
+            </div>
+
+            <div class="field col-4">
+              <label for="compradorComplemento">Complemento</label>
+              <input type="text" id="compradorComplemento" placeholder="Apto, Bloco, Casa..." />
+            </div>
+            <div class="field col-4">
+              <label for="compradorBairro">Bairro</label>
+              <input type="text" id="compradorBairro" placeholder="Preenchido pelo CEP" />
+            </div>
+            <div class="field col-4">
+              <label for="compradorCidadeUf">Cidade / UF</label>
+              <input type="text" id="compradorCidadeUf" placeholder="Preenchido pelo CEP" />
+            </div>
+
+            <div class="field col-5">
+              <label for="compradorTel">Telefone / WhatsApp</label>
+              <input type="text" id="compradorTel" placeholder="(21) 90000-0000" />
+            </div>
+            <div class="field col-7">
+              <label for="compradorEmail">E-mail</label>
+              <input type="email" id="compradorEmail" placeholder="cliente@email.com" />
+            </div>
+          </div>
+
+          <div class="section-label">Dados do Veículo e Valor</div>
+          <div class="grid">
+            <div class="field col-4">
+              <label for="veiculoModelo">Modelo</label>
+              <input type="text" id="veiculoModelo" placeholder="Ex.: Autopropelido Elétrico" />
+            </div>
+            <div class="field col-2">
+              <label for="veiculoCor">Cor</label>
+              <input type="text" id="veiculoCor" placeholder="Ex.: Preto" />
+            </div>
+            <div class="field col-3">
+              <label for="veiculoChassi">Chassi / Nº de Série</label>
+              <input type="text" id="veiculoChassi" placeholder="Número de série" />
+            </div>
+            <div class="field col-3">
+              <label for="valorTotal">Valor Total (R$)</label>
+              <input type="text" id="valorTotal" placeholder="0,00" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Atualizar Contrato</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">Imprimir / Salvar PDF</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Documento A4 -->
+    <article class="a4-sheet" id="documentoContrato">
+      <header class="doc-header">
+        <div class="brand-block">
+          <div class="brand-name">SAGAZ MOTORS <span>PREMIUM</span></div>
+          <div class="company-legal">
+            SAGAZ MOTORS LTDA &bull; CNPJ: 63.535.526/0001-96<br />
+            Av. Paranapuan, 1771C - Tauá - Rio de Janeiro - RJ &bull; CEP: 21910-174<br />
+            Tel: (21) 99905-2694 &bull; @sagazmotors
+          </div>
+        </div>
+        <div class="doc-badge">
+          <strong>UNIDADE TAUÁ — RJ</strong><br />
+          Registro Contratual<br />
+          Mobilidade Elétrica
+        </div>
+      </header>
+
+      <div class="doc-title-bar">
+        Instrumento Particular de Compra e Venda e Termo de Responsabilidade Jurídica
+      </div>
+
+      <section class="clause">
+        <div class="clause-title">1. Da Qualificação das Partes</div>
+        <p>
+          <span class="num">VENDEDORA:</span> SAGAZ MOTORS LTDA, inscrita no CNPJ sob o nº 63.535.526/0001-96, com sede na Av. Paranapuan, 1771C, Bairro Tauá, Rio de Janeiro - RJ, CEP: 21910-174.
+        </p>
+        <p>
+          <span class="num">COMPRADOR(A):</span> <span class="val" id="outCompradorNome">_____________________________________</span>, inscrito(a) no CPF/CNPJ sob o nº <span class="val" id="outCompradorDoc">__________________</span>, residente e domiciliado(a) em <span class="val" id="outEnderecoCompleto">____________________________________________________________</span>, CEP: <span class="val" id="outCompradorCep">___________</span>, Tel: <span class="val" id="outCompradorTel">_______________</span>, E-mail: <span class="val" id="outCompradorEmail">_________________________</span>.
+        </p>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">2. Do Objeto e Valores Ajustados</div>
+        <p>
+          O presente instrumento visa a aquisição definitiva do veículo elétrico autopropelido Modelo: <span class="val" id="outVeiculoModelo">____________________</span>, Cor: <span class="val" id="outVeiculoCor">____________</span>, Chassi/Série: <span class="val" id="outVeiculoChassi">____________________</span>, pelo valor total e irrevogável de R$ <span class="val" id="outValorTotal">____________</span>. O comprador atesta ter inspecionado o bem e aceitado seu pleno estado funcional no ato da negociação presencial.
+        </p>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">3. Da Garantia, Manutenção e Exclusões Técnicas</div>
+        <div class="subclause">
+          <span class="num">3.1.</span> A VENDEDORA oferece garantia contratual de 01 (um) ano para Motor e Bateria, e 90 (noventa) dias para componentes eletrônicos (controladora, painel, chicote).
+        </div>
+        <div class="subclause">
+          <span class="num">3.2. Da Cláusula de Exclusão por Agentes Externos (Água):</span> O COMPRADOR declara-se ciente de que o veículo deve evitar submersão a água ou chuvas severas. Danos decorrentes de exposição severa à chuva, lavagem com jatos de pressão ou passagem por áreas alagadas caracterizam mau uso, implicando na perda imediata da garantia por comprometer a integridade hermética do sistema elétrico.
+        </div>
+        <div class="subclause">
+          <span class="num">3.3. Das Revisões Obrigatórias:</span> A validade da garantia está estritamente condicionada à realização de revisões preventivas a cada 90 dias na oficina autorizada Sagaz Motors. O descumprimento deste cronograma invalida o amparo legal.
+        </div>
+        <div class="subclause">
+          <span class="num">3.4. Do Mau Uso, Negligência e Hipóteses de Perda de Garantia:</span>
+          <div class="subclause-nested">
+            <span class="num">3.4.1. Exposição Excessiva à Água e Líquidos:</span> A utilização de lavadoras de alta pressão em conectores, painel, controlador e bateria; a submersão do motor de cubo ou do compartimento da bateria em alagamentos acima do eixo das rodas; e a penetração de água decorrente do armazenamento desprotegido em intempéries.
+          </div>
+          <div class="subclause-nested">
+            <span class="num">3.4.2. Agentes Corrosivos e Maresia:</span> A falta de limpeza periódica com água doce após exposição à névoa salina, bem como o uso de produtos químicos agressivos (ácidos ou alcalinos) que causem oxidação em conectores, terminais elétricos, chassi ou fiação.
+          </div>
+          <div class="subclause-nested">
+            <span class="num">3.4.3. Acúmulo de Resíduos e Inadequação de Terreno:</span> O acúmulo de poeira, lama ou areia que obstrua os dissipadores de calor do motor e do controlador, impedindo a refrigeração do sistema; e a condução de veículos urbanos em terrenos off-road ou de terra batida.
+          </div>
+          <div class="subclause-nested">
+            <span class="num">3.4.4. Degradação do Sistema de Energia:</span> A descarga profunda da bateria por armazenamento prolongado com 0% de carga; a recarga sob exposição direta ao sol ou temperaturas extremas; e a utilização de carregadores não homologados pelo fabricante.
+          </div>
+          <div class="subclause-nested">
+            <span class="num">3.4.5. Sobrecarga e Alterações Não Autorizadas:</span> O transporte de carga acima do limite máximo especificado; impactos severos no chassi ou bateria; e qualquer modificação física ou eletrônica no controlador, motor e firmware.
+          </div>
+        </div>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">4. Da Conformidade Legal (CONTRAN 996/2023)</div>
+        <p>
+          <span class="num">4.1.</span> O veículo encontra-se em conformidade com a Resolução CONTRAN nº 996/2023. O comprador assume a responsabilidade civil por quaisquer modificações técnicas (como o desbloqueio de velocidade) que alterem a natureza jurídica do veículo, sujeitando-o às penalidades do Código de Trânsito Brasileiro.
+        </p>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">5. Da Manutenção da Unidade de Energia (Bateria)</div>
+        <p>
+          <span class="num">5.1.</span> O comprador deve realizar cargas regulares. A inatividade da bateria por períodos superiores a 15 dias sem carga resultará em degradação química não coberta pela garantia contratual.
+        </p>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">6. Da Responsabilidade Civil e Acidentes</div>
+        <p>
+          <span class="num">6.1.</span> A Sagaz Motors LTDA isenta-se de qualquer responsabilidade por danos causados a terceiros, multas ou acidentes decorrentes da imperícia ou negligência do condutor, sendo orientado o uso de capacete.
+        </p>
+      </section>
+
+      <section class="clause">
+        <div class="clause-title">7. Do Foro e Assinaturas</div>
+        <p>
+          As partes elegem o foro da comarca do Rio de Janeiro para dirimir quaisquer lides oriundas deste instrumento.
+        </p>
+        <div class="date-line">
+          Rio de Janeiro, <span class="val" id="outDataContrato">02 de dezembro de 2026</span>.
+        </div>
+      </section>
+
+      <div class="signatures-grid">
+        <div class="sig-box">
+          <div class="sig-line">SAGAZ MOTORS LTDA</div>
+          <div class="sig-sub">CNPJ: 63.535.526/0001-96 &bull; VENDEDORA</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line" id="outAssComprador">COMPRADOR(A)</div>
+          <div class="sig-sub" id="outAssCompradorDoc">CPF/CNPJ do Comprador</div>
+        </div>
+        <div class="sig-box" style="grid-column: span 2; max-width: 340px; margin: 0 auto; width: 100%;">
+          <div class="sig-line" id="outResponsavelVenda">RESPONSÁVEL PELA VENDA</div>
+          <div class="sig-sub">Representante Comercial / Administrativo</div>
+        </div>
+      </div>
+
+      <div class="signatures-witnesses">
+        <div class="sig-box">
+          <div class="sig-line">TESTEMUNHA 1</div>
+          <div class="sig-sub">Nome / CPF</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line">TESTEMUNHA 2</div>
+          <div class="sig-sub">Nome / CPF</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const cepInput = document.getElementById("compradorCep");
+    const cepStatus = document.getElementById("cepStatus");
+
+    function formatarCep(valor) {
+      const digits = valor.replace(/\D/g, "").slice(0, 8);
+      if (digits.length > 5) {
+        return digits.slice(0, 5) + "-" + digits.slice(5);
+      }
+      return digits;
+    }
+
+    async function buscarCep(cepLimpo) {
+      cepStatus.className = "cep-status";
+      cepStatus.textContent = "Buscando endereço...";
+
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+        const data = await resp.json();
+
+        if (data.erro) {
+          cepStatus.className = "cep-status err";
+          cepStatus.textContent = "CEP não encontrado.";
+          return;
+        }
+
+        document.getElementById("compradorEndereco").value = data.logradouro || "";
+        document.getElementById("compradorBairro").value = data.bairro || "";
+        document.getElementById("compradorCidadeUf").value =
+          data.localidade && data.uf ? `${data.localidade} - ${data.uf}` : "";
+
+        cepStatus.className = "cep-status ok";
+        cepStatus.textContent = "Endereço preenchido!";
+        document.getElementById("compradorNumero").focus();
+        atualizarContrato();
+      } catch (e) {
+        cepStatus.className = "cep-status err";
+        cepStatus.textContent = "Erro ao consultar CEP.";
+      }
+    }
+
+    cepInput.addEventListener("input", (e) => {
+      const formatado = formatarCep(e.target.value);
+      e.target.value = formatado;
+      const limpo = formatado.replace(/\D/g, "");
+
+      if (limpo.length === 8) {
+        buscarCep(limpo);
+      } else {
+        cepStatus.className = "cep-status";
+        cepStatus.textContent = "Digite os 8 dígitos do CEP";
+      }
+      atualizarContrato();
+    });
+
+    function montarEnderecoCompleto() {
+      const rua = document.getElementById("compradorEndereco").value.trim();
+      const num = document.getElementById("compradorNumero").value.trim();
+      const comp = document.getElementById("compradorComplemento").value.trim();
+      const bairro = document.getElementById("compradorBairro").value.trim();
+      const cidadeUf = document.getElementById("compradorCidadeUf").value.trim();
+
+      if (!rua && !num && !bairro && !cidadeUf) {
+        return "____________________________________________________________";
+      }
+
+      const partes = [];
+      if (rua) partes.push(rua);
+      if (num) partes.push(`nº ${num}`);
+      if (comp) partes.push(comp);
+      if (bairro) partes.push(bairro);
+      if (cidadeUf) partes.push(cidadeUf);
+
+      return partes.join(", ");
+    }
+
+    function atualizarContrato() {
+      const nome = document.getElementById("compradorNome").value.trim();
+      const doc = document.getElementById("compradorDoc").value.trim();
+      const resp = document.getElementById("responsavelVenda").value.trim();
+
+      document.getElementById("outCompradorNome").textContent = nome || "_____________________________________";
+      document.getElementById("outCompradorDoc").textContent = doc || "__________________";
+      document.getElementById("outEnderecoCompleto").textContent = montarEnderecoCompleto();
+      document.getElementById("outCompradorCep").textContent = document.getElementById("compradorCep").value.trim() || "___________";
+      document.getElementById("outCompradorTel").textContent = document.getElementById("compradorTel").value.trim() || "_______________";
+      document.getElementById("outCompradorEmail").textContent = document.getElementById("compradorEmail").value.trim() || "_________________________";
+
+      document.getElementById("outVeiculoModelo").textContent = document.getElementById("veiculoModelo").value.trim() || "____________________";
+      document.getElementById("outVeiculoCor").textContent = document.getElementById("veiculoCor").value.trim() || "____________";
+      document.getElementById("outVeiculoChassi").textContent = document.getElementById("veiculoChassi").value.trim() || "____________________";
+      document.getElementById("outValorTotal").textContent = document.getElementById("valorTotal").value.trim() || "____________";
+      document.getElementById("outDataContrato").textContent = document.getElementById("dataContrato").value.trim() || "02 de dezembro de 2026";
+
+      document.getElementById("outAssComprador").textContent = nome ? nome.toUpperCase() : "COMPRADOR(A)";
+      document.getElementById("outAssCompradorDoc").textContent = doc ? `CPF/CNPJ: ${doc}` : "CPF/CNPJ do Comprador";
+      document.getElementById("outResponsavelVenda").textContent = resp ? resp.toUpperCase() : "RESPONSÁVEL PELA VENDA";
+    }
+
+    document.querySelectorAll("#formContrato input").forEach((input) => {
+      if (input.id !== "compradorCep") {
+        input.addEventListener("input", atualizarContrato);
+      }
+    });
+  </script>
+</body>
+</html>
